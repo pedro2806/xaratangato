@@ -146,7 +146,7 @@ if (isset($_GET['editar']) && isset($_GET['editTipo'])) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b3d22">
 <title>Catálogo Admin · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 
