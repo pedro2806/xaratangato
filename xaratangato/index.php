@@ -28,22 +28,23 @@ $proximas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
 <title>Inicio · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 
 <?php include 'includes/navbar.php'; ?>
 
 <div class="hero">
-  <div class="hero-badge">🌿 Parque Natural · Querétaro</div>
-  <h1 class="hero-title">Bienvenido, <?= htmlspecialchars($_SESSION['nombre']) ?> 👋</h1>
+  <div class="hero-badge">Parque Natural · Querétaro</div>
+  <h1 class="hero-title">Hola, <?= htmlspecialchars($_SESSION['nombre']) ?></h1>
   <p class="hero-subtitle">Descubre la magia de la naturaleza. Reserva tu estancia, elige una actividad y vive la aventura en Xaratangato.</p>
 </div>
 
 <?php if ($welcome): ?>
 <div style="max-width:800px;margin:1.5rem auto;padding:0 1.5rem;">
-  <div class="alert alert-success">🎉 ¡Bienvenido a Xaratangato! Tu cuenta fue creada exitosamente.</div>
+  <div class="alert alert-success">¡Bienvenido a Xaratangato! Tu cuenta fue creada exitosamente.</div>
 </div>
 <?php endif; ?>
 
@@ -79,7 +80,7 @@ $proximas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
   <div class="cards-grid" style="margin-bottom:3rem;">
     <a href="habitaciones.php" style="text-decoration:none;">
-      <div class="card" style="border-top:4px solid #2d6a4f;">
+      <div class="card">
         <div class="card-img">
           <div class="img-placeholder">🛏️</div>
         </div>
@@ -91,7 +92,7 @@ $proximas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
       </div>
     </a>
     <a href="actividades.php" style="text-decoration:none;">
-      <div class="card" style="border-top:4px solid #d4a017;">
+      <div class="card">
         <div class="card-img">
           <div class="img-placeholder">⛰️</div>
         </div>
@@ -103,7 +104,7 @@ $proximas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
       </div>
     </a>
     <a href="equipo.php" style="text-decoration:none;">
-      <div class="card" style="border-top:4px solid #52b788;">
+      <div class="card">
         <div class="card-img">
           <div class="img-placeholder">🚲</div>
         </div>
@@ -139,7 +140,7 @@ $proximas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         <div class="reserva-icon"><?= $icon ?></div>
         <div class="reserva-info">
           <h4><?= ucfirst($r['tipo']) ?> · ID #<?= $r['id'] ?></h4>
-          <p>📅 <?= date('d/m/Y', strtotime($r['fecha_inicio'])) ?>
+          <p> <?= date('d/m/Y', strtotime($r['fecha_inicio'])) ?>
              <?= $r['fecha_fin'] && $r['fecha_fin'] !== $r['fecha_inicio'] ? ' → ' . date('d/m/Y', strtotime($r['fecha_fin'])) : '' ?>
              · Cantidad: <?= $r['cantidad'] ?></p>
         </div>

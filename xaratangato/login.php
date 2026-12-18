@@ -19,8 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
 <title>Iniciar Sesión · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 <div class="auth-page">
@@ -32,31 +33,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
     <div class="auth-body">
       <?php if ($error): ?>
-        <div class="alert alert-error">⚠️ <?= htmlspecialchars($error) ?></div>
+        <div class="alert alert-error"> <?= htmlspecialchars($error) ?></div>
       <?php endif; ?>
       <form method="POST" action="">
         <div class="form-group">
-          <label class="form-label">📧 Correo electrónico</label>
+          <label class="form-label">Correo electrónico</label>
           <input type="email" name="email" class="form-control"
                  placeholder="tu@correo.com"
                  value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
         </div>
         <div class="form-group">
-          <label class="form-label">🔒 Contraseña</label>
+          <label class="form-label">Contraseña</label>
           <input type="password" name="password" class="form-control"
                  placeholder="••••••••" required>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;padding:13px;">
-          Entrar al paraíso 🌿
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;padding:13px;">Iniciar sesión 
         </button>
       </form>
     </div>
-    <div class="auth-footer">
-      ¿No tienes cuenta? <a href="registro.php">Regístrate gratis</a>
-      <br><br>
-      <small style="color:#bbb;">
-        Demo admin: admin@xaratangato.com / admin123
-      </small>
+    <div class="auth-footer">¿No tienes cuenta? <a href="registro.php">Regístrate</a>
     </div>
   </div>
 </div>

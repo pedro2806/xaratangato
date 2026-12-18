@@ -46,23 +46,24 @@ foreach ($totalesR as $row) $totales[$row['estado']] = $row;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
 <title>Mis Reservas · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 
 <?php include 'includes/navbar.php'; ?>
 
-<div class="hero" style="padding:50px 2rem 40px;background:linear-gradient(135deg,#1a3a2a,#2d6a4f);">
-  <div class="hero-badge">📋 Mi Cuenta</div>
-  <h1 class="hero-title" style="font-size:2.5rem;">Mis Reservas</h1>
+<div class="hero">
+  <div class="hero-badge">Mi Cuenta</div>
+  <h1 class="hero-title">Mis Reservas</h1>
   <p class="hero-subtitle">Consulta y gestiona todas tus reservaciones en Xaratangato.</p>
 </div>
 
 <div class="section-content">
 
   <?php if ($msg === 'cancelada'): ?>
-    <div class="alert alert-success">✅ Reserva cancelada correctamente.</div>
+    <div class="alert alert-success">Reserva cancelada correctamente.</div>
   <?php endif; ?>
 
   <!-- Resumen -->
@@ -92,7 +93,7 @@ foreach ($totalesR as $row) $totales[$row['estado']] = $row;
   <!-- Filtros -->
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem;">
     <?php
-    $estados = ['todas'=>'🗂 Todas','pendiente'=>'⏳ Pendientes','confirmada'=>'✅ Confirmadas','completada'=>'🏁 Completadas','cancelada'=>'❌ Canceladas'];
+    $estados = ['todas'=>' Todas','pendiente'=>' Pendientes','confirmada'=>' Confirmadas','completada'=>' Completadas','cancelada'=>' Canceladas'];
     foreach ($estados as $key => $label):
     ?>
     <a href="?estado=<?= $key ?>"
@@ -120,29 +121,28 @@ foreach ($totalesR as $row) $totales[$row['estado']] = $row;
       <div class="reserva-card <?= $r['estado'] ?>">
         <div class="reserva-icon"><?= $icon ?></div>
 
-        <div class="reserva-info" style="flex:1;">
+        <div class="reserva-info">
           <h4><?= htmlspecialchars($nombre_item) ?></h4>
           <p style="margin-bottom:3px;">
-            📅 <?= date('d/m/Y', strtotime($r['fecha_inicio'])) ?>
+             <?= date('d/m/Y', strtotime($r['fecha_inicio'])) ?>
             <?php if ($r['fecha_fin'] && $r['fecha_fin'] !== $r['fecha_inicio']): ?>
               → <?= date('d/m/Y', strtotime($r['fecha_fin'])) ?>
             <?php endif; ?>
             <?php if ($r['hora_inicio']): ?>
-              · 🕐 <?= substr($r['hora_inicio'],0,5) ?>
+              ·  <?= substr($r['hora_inicio'],0,5) ?>
             <?php endif; ?>
           </p>
-          <p>🔢 Cantidad: <?= $r['cantidad'] ?>
-             · 📁 <?= ucfirst($r['tipo']) ?>
+          <p> Cantidad: <?= $r['cantidad'] ?>
+             ·  <?= ucfirst($r['tipo']) ?>
              <?php if ($r['notas']): ?>
-               · 📝 <?= htmlspecialchars(substr($r['notas'],0,40)) ?>...
+               ·  <?= htmlspecialchars(substr($r['notas'],0,40)) ?>...
              <?php endif; ?>
           </p>
-          <p style="font-size:0.78rem;color:#bbb;margin-top:3px;">
-            Reservado el <?= date('d/m/Y H:i', strtotime($r['created_at'])) ?>
+          <p style="font-size:0.78rem;color:#bbb;margin-top:3px;">Reservado el <?= date('d/m/Y H:i', strtotime($r['created_at'])) ?>
           </p>
         </div>
 
-        <div class="reserva-meta" style="text-align:right;min-width:130px;">
+        <div class="reserva-meta">
           <div class="reserva-total">$<?= number_format($r['total'],2) ?></div>
           <span class="status-badge status-<?= $r['estado'] ?>"><?= $r['estado'] ?></span>
           <br>
@@ -150,7 +150,7 @@ foreach ($totalesR as $row) $totales[$row['estado']] = $row;
             <form method="POST" style="margin-top:8px;"
               onsubmit="return confirm('¿Cancelar esta reserva?')">
               <input type="hidden" name="cancelar_id" value="<?= $r['id'] ?>">
-              <button type="submit" class="btn btn-danger btn-sm">✕ Cancelar</button>
+              <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
             </form>
           <?php endif; ?>
         </div>
@@ -160,9 +160,9 @@ foreach ($totalesR as $row) $totales[$row['estado']] = $row;
   <?php endif; ?>
 
   <div style="text-align:center;margin-top:2.5rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-    <a href="habitaciones.php" class="btn btn-primary">🛏️ Reservar habitación</a>
-    <a href="actividades.php"  class="btn btn-gold"    style="color:#1a1a1a;">⛰️ Reservar actividad</a>
-    <a href="equipo.php"       class="btn btn-outline">🚲 Rentar equipo</a>
+    <a href="habitaciones.php" class="btn btn-primary">Reservar habitación</a>
+    <a href="actividades.php"  class="btn btn-gold">Reservar actividad</a>
+    <a href="equipo.php"       class="btn btn-outline">Rentar equipo</a>
   </div>
 </div>
 

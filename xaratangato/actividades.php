@@ -53,16 +53,17 @@ function getEmoji($nombre, $emojis) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
 <title>Actividades · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 
 <?php include 'includes/navbar.php'; ?>
 
-<div class="hero" style="padding:50px 2rem 40px;background:linear-gradient(135deg,#1a3a2a,#8b5e3c,#d4a017);">
-  <div class="hero-badge">⛰️ Aventura</div>
-  <h1 class="hero-title" style="font-size:2.5rem;">Actividades & Experiencias</h1>
+<div class="hero">
+  <div class="hero-badge">Aventura</div>
+  <h1 class="hero-title">Actividades & Experiencias</h1>
   <p class="hero-subtitle">Adrenalina, cultura, naturaleza y mucho más. Vive momentos únicos en Xaratangato.</p>
 </div>
 
@@ -72,7 +73,7 @@ function getEmoji($nombre, $emojis) {
     [$tipo, $txt] = explode(':', $mensaje, 2);
   ?>
     <div class="alert alert-<?= $tipo === 'success' ? 'success' : 'error' ?>">
-      <?= $tipo === 'success' ? '✅' : '⚠️' ?> <?= htmlspecialchars($txt) ?>
+      <?= htmlspecialchars($txt) ?>
     </div>
   <?php endif; ?>
 
@@ -85,8 +86,8 @@ function getEmoji($nombre, $emojis) {
     ?>
     <div class="card">
       <div class="card-img">
-        <div class="img-placeholder" style="background:linear-gradient(135deg,#fef9ee,#fdf0c8);"><?= $emoji ?></div>
-        <span class="card-badge" style="background:var(--dorado);color:#1a1a1a;">⏱ <?= htmlspecialchars($a['duracion']) ?></span>
+        <div class="img-placeholder"><?= $emoji ?></div>
+        <span class="card-badge"> <?= htmlspecialchars($a['duracion']) ?></span>
       </div>
       <div class="card-body">
         <h3 class="card-title"><?= htmlspecialchars($a['nombre']) ?></h3>
@@ -94,13 +95,12 @@ function getEmoji($nombre, $emojis) {
         <div class="card-meta">
           <div class="card-price">$<?= number_format($a['precio'],0) ?> <small>/ persona</small></div>
           <div class="card-info">
-            <span class="tag">👥 Máx <?= $a['capacidad_max'] ?></span>
+            <span class="tag">Máx <?= $a['capacidad_max'] ?></span>
           </div>
         </div>
         <button class="btn btn-gold"
           onclick="abrirModalActividad(<?= $a['id'] ?>,'<?= addslashes($a['nombre']) ?>',<?= $a['precio'] ?>,<?= $a['capacidad_max'] ?>)"
-          style="width:100%;">
-          📅 Reservar actividad
+          style="width:100%;">Reservar actividad
         </button>
       </div>
     </div>
@@ -111,12 +111,12 @@ function getEmoji($nombre, $emojis) {
 <!-- MODAL -->
 <div class="modal-overlay" id="modalReserva">
   <div class="modal">
-    <div class="modal-header" style="background:linear-gradient(135deg,#8b5e3c,#d4a017);">
+    <div class="modal-header">
       <div>
         <h3 id="modalTitulo">Reservar Actividad</h3>
         <p id="modalSubtitulo"></p>
       </div>
-      <button class="modal-close" onclick="cerrarModal()">✕</button>
+      <button class="modal-close" onclick="cerrarModal()"></button>
     </div>
     <div class="modal-body">
       <form method="POST" action="actividades.php">
@@ -124,23 +124,23 @@ function getEmoji($nombre, $emojis) {
         <input type="hidden" name="item_id" id="itemId">
 
         <div class="form-group">
-          <label class="form-label">📅 Fecha de la actividad</label>
+          <label class="form-label">Fecha de la actividad</label>
           <input type="date" name="fecha_inicio" id="fechaInicio" class="form-control"
                  min="<?= date('Y-m-d') ?>" required>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">🕐 Hora inicio</label>
+            <label class="form-label">Hora inicio</label>
             <input type="time" name="hora_inicio" class="form-control" value="09:00">
           </div>
           <div class="form-group">
-            <label class="form-label">👥 Personas</label>
+            <label class="form-label">Personas</label>
             <input type="number" name="cantidad" id="cantPersonas" class="form-control"
                    value="1" min="1" max="20" onchange="calcularTotalAct()">
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">📝 Notas</label>
+          <label class="form-label">Notas</label>
           <textarea name="notas" class="form-control" rows="2"
                     placeholder="Nivel de experiencia, restricciones..."></textarea>
         </div>
@@ -148,8 +148,7 @@ function getEmoji($nombre, $emojis) {
           <div class="total-label" id="resumenDetalle">Precio por persona</div>
           <div class="total-value" id="resumenTotal">$0.00</div>
         </div>
-        <button type="submit" class="btn btn-gold" style="width:100%;padding:13px;margin-top:8px;color:#1a1a1a;">
-          ✅ Confirmar Reserva
+        <button type="submit" class="btn btn-gold" style="width:100%;padding:13px;margin-top:8px;">Confirmar Reserva
         </button>
       </form>
     </div>

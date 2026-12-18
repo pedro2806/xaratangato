@@ -49,32 +49,24 @@ $ok = isset($_GET['ok']);
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
 <title>Panel Admin · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css">
-<style>
-  .admin-table { width:100%; border-collapse:collapse; background:white; border-radius:14px; overflow:hidden; box-shadow:0 2px 15px var(--sombra); }
-  .admin-table th { background:var(--verde-oscuro); color:white; padding:12px 14px; text-align:left; font-size:0.82rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
-  .admin-table td { padding:11px 14px; border-bottom:1px solid #f0ebe5; font-size:0.88rem; vertical-align:middle; }
-  .admin-table tr:last-child td { border-bottom:none; }
-  .admin-table tr:hover td { background:#fafaf8; }
-  .table-wrap { overflow-x:auto; }
-  select.estado-select { padding:5px 10px; border:2px solid #ddd; border-radius:20px; font-family:'Nunito',sans-serif; font-size:0.8rem; font-weight:700; cursor:pointer; background:white; }
-</style>
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 
 <?php include 'includes/navbar.php'; ?>
 
-<div class="hero" style="padding:50px 2rem 40px;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
-  <div class="hero-badge">⚙️ Administración</div>
-  <h1 class="hero-title" style="font-size:2.5rem;">Panel de Administración</h1>
+<div class="hero">
+  <div class="hero-badge">Administración</div>
+  <h1 class="hero-title">Panel de Administración</h1>
   <p class="hero-subtitle">Gestiona reservas, usuarios y todo el parque desde aquí.</p>
 </div>
 
 <div class="section-content">
 
   <?php if ($ok): ?>
-    <div class="alert alert-success">✅ Estado actualizado correctamente.</div>
+    <div class="alert alert-success">Estado actualizado correctamente.</div>
   <?php endif; ?>
 
   <!-- KPIs -->
@@ -101,7 +93,7 @@ $ok = isset($_GET['ok']);
     </div>
   </div>
 
-  <h2 class="section-title" style="margin-bottom:1.2rem;">📋 Todas las Reservas</h2>
+  <h2 class="section-title" style="margin-bottom:1.2rem;">Todas las Reservas</h2>
 
   <?php if (empty($reservas)): ?>
     <div class="empty-state">
