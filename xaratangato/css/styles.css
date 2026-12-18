@@ -817,7 +817,7 @@ footer strong { color: #ffb020; }
 /* ── MENÚ INFERIOR (solo móvil) ── */
 .bottom-nav { display: none; }
 
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 
   .bottom-nav {
@@ -826,8 +826,8 @@ footer strong { color: #ffb020; }
     grid-auto-columns: 1fr;
     position: fixed;
     left: 0; right: 0; bottom: 0;
-    z-index: 900;
-    background: rgba(255, 253, 249, .94);
+    z-index: 1500;
+    background: rgba(255, 253, 249, .97);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--line);
