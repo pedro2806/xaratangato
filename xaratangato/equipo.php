@@ -37,23 +37,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reservar_equipo'])) {
 }
 
 $emojis = ['bicicleta'=>'🚲','cuatrimoto'=>'🏍️','kayak'=>'🛶','otro'=>'🎒'];
-$colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','otro'=>'#555'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
 <title>Equipo & Renta · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 
 <?php include 'includes/navbar.php'; ?>
 
-<div class="hero" style="padding:50px 2rem 40px;background:linear-gradient(135deg,#1a3a2a,#1a6fa0,#52b788);">
-  <div class="hero-badge">🚲 Renta de Equipo</div>
-  <h1 class="hero-title" style="font-size:2.5rem;">Equipo & Aventura</h1>
+<div class="hero">
+  <div class="hero-badge">Renta de Equipo</div>
+  <h1 class="hero-title">Equipo & Aventura</h1>
   <p class="hero-subtitle">Renta bicicletas, cuatrimotos y kayaks para explorar cada rincón de Xaratangato.</p>
 </div>
 
@@ -63,16 +63,16 @@ $colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','o
     [$tipo, $txt] = explode(':', $mensaje, 2);
   ?>
     <div class="alert alert-<?= $tipo === 'success' ? 'success' : 'error' ?>">
-      <?= $tipo === 'success' ? '✅' : '⚠️' ?> <?= htmlspecialchars($txt) ?>
+      <?= htmlspecialchars($txt) ?>
     </div>
   <?php endif; ?>
 
   <!-- Filtros por tipo -->
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem;">
-    <button class="tab-btn active" onclick="filtrar('todos',this)">🎒 Todos</button>
-    <button class="tab-btn" onclick="filtrar('bicicleta',this)">🚲 Bicicletas</button>
-    <button class="tab-btn" onclick="filtrar('cuatrimoto',this)">🏍️ Cuatrimotos</button>
-    <button class="tab-btn" onclick="filtrar('kayak',this)">🛶 Kayaks</button>
+    <button class="tab-btn active" onclick="filtrar('todos',this)">Todos</button>
+    <button class="tab-btn" onclick="filtrar('bicicleta',this)">Bicicletas</button>
+    <button class="tab-btn" onclick="filtrar('cuatrimoto',this)">Cuatrimotos</button>
+    <button class="tab-btn" onclick="filtrar('kayak',this)">Kayaks</button>
   </div>
 
   <div class="cards-grid" id="equipoGrid">
@@ -82,10 +82,10 @@ $colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','o
     ?>
     <div class="card equipo-card" data-tipo="<?= $e['tipo'] ?>">
       <div class="card-img">
-        <div class="img-placeholder" style="background:linear-gradient(135deg,#f0f9ff,#e0f2f1);">
+        <div class="img-placeholder">
           <?= $emoji ?>
         </div>
-        <span class="card-badge" style="background:<?= $color ?>;"><?= ucfirst($e['tipo']) ?></span>
+        <span class="card-badge"><?= ucfirst($e['tipo']) ?></span>
       </div>
       <div class="card-body">
         <h3 class="card-title"><?= htmlspecialchars($e['nombre']) ?></h3>
@@ -101,7 +101,7 @@ $colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','o
             <?php endif; ?>
           </div>
           <div class="card-info">
-            <span class="tag">📦 <?= $e['cantidad_total'] ?> unidades</span>
+            <span class="tag"> <?= $e['cantidad_total'] ?> unidades</span>
           </div>
         </div>
 
@@ -112,9 +112,7 @@ $colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','o
             <?= $e['precio_hora'] ?? 0 ?>,
             <?= $e['precio_dia']  ?? 0 ?>,
             <?= $e['cantidad_total'] ?>
-          )"
-          style="background:<?= $color ?>;">
-          📅 Rentar ahora
+          )">Rentar ahora
         </button>
       </div>
     </div>
@@ -125,12 +123,12 @@ $colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','o
 <!-- MODAL -->
 <div class="modal-overlay" id="modalReserva">
   <div class="modal">
-    <div class="modal-header" style="background:linear-gradient(135deg,#1a3a2a,#1a6fa0);">
+    <div class="modal-header">
       <div>
         <h3 id="modalTitulo">Rentar Equipo</h3>
         <p id="modalSubtitulo">Selecciona fecha y duración</p>
       </div>
-      <button class="modal-close" onclick="cerrarModal()">✕</button>
+      <button class="modal-close" onclick="cerrarModal()"></button>
     </div>
     <div class="modal-body">
       <form method="POST" action="equipo.php" onsubmit="return prepararForm()">
@@ -139,36 +137,36 @@ $colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','o
         <input type="hidden" name="modalidad" id="modalidadInput" value="hora">
 
         <div class="form-group">
-          <label class="form-label">📅 Fecha</label>
+          <label class="form-label">Fecha</label>
           <input type="date" name="fecha_inicio" id="fechaInicio" class="form-control"
                  min="<?= date('Y-m-d') ?>" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label">🕐 Hora de recogida</label>
+          <label class="form-label">Hora de recogida</label>
           <input type="time" name="hora_inicio" class="form-control" value="09:00">
         </div>
 
         <!-- Tabs modalidad -->
         <div style="display:flex;gap:8px;margin-bottom:1rem;">
-          <button type="button" class="tab-btn active" id="tabHora" onclick="setModalidad('hora')">⏱️ Por hora</button>
-          <button type="button" class="tab-btn" id="tabDia" onclick="setModalidad('dia')">📅 Por día</button>
+          <button type="button" class="tab-btn active" id="tabHora" onclick="setModalidad('hora')">Por hora</button>
+          <button type="button" class="tab-btn" id="tabDia" onclick="setModalidad('dia')">Por día</button>
         </div>
 
         <div id="grupoHoras" class="form-group">
-          <label class="form-label">⏱️ Número de horas</label>
+          <label class="form-label">Número de horas</label>
           <input type="number" name="horas" id="numHoras" class="form-control"
                  value="2" min="1" max="12" onchange="calcularTotalEquipo()">
         </div>
 
         <div class="form-group">
-          <label class="form-label">🔢 Cantidad de equipos</label>
+          <label class="form-label">Cantidad de equipos</label>
           <input type="number" name="cantidad" id="cantEquipo" class="form-control"
                  value="1" min="1" max="10" onchange="calcularTotalEquipo()">
         </div>
 
         <div class="form-group">
-          <label class="form-label">📝 Notas</label>
+          <label class="form-label">Notas</label>
           <textarea name="notas" class="form-control" rows="2"
                     placeholder="Talla de casco, nivel de experiencia..."></textarea>
         </div>
@@ -178,8 +176,7 @@ $colores = ['bicicleta'=>'#2d6a4f','cuatrimoto'=>'#8b5e3c','kayak'=>'#1a6fa0','o
           <div class="total-value" id="resumenTotal">$0.00</div>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;margin-top:8px;">
-          ✅ Confirmar Renta
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;margin-top:8px;">Confirmar Renta
         </button>
       </form>
     </div>

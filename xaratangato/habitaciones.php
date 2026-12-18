@@ -35,16 +35,17 @@ $tipos = ['cabaña'=>'🏕️','glamping'=>'✨','suite'=>'👑','doble'=>'🛏�
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
 <title>Habitaciones · Xaratangato</title>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 
 <?php include 'includes/navbar.php'; ?>
 
-<div class="hero" style="padding:50px 2rem 40px;">
-  <div class="hero-badge">🛏️ Alojamiento</div>
-  <h1 class="hero-title" style="font-size:2.5rem;">Nuestras Habitaciones</h1>
+<div class="hero">
+  <div class="hero-badge">Alojamiento</div>
+  <h1 class="hero-title">Nuestras Habitaciones</h1>
   <p class="hero-subtitle">Desde acogedoras cabañas hasta glamping de lujo, encuentra el espacio perfecto para descansar.</p>
 </div>
 
@@ -54,7 +55,7 @@ $tipos = ['cabaña'=>'🏕️','glamping'=>'✨','suite'=>'👑','doble'=>'🛏�
     [$tipo, $txt] = explode(':', $mensaje, 2);
   ?>
     <div class="alert alert-<?= $tipo === 'success' ? 'success' : 'error' ?>">
-      <?= $tipo === 'success' ? '✅' : '⚠️' ?> <?= htmlspecialchars($txt) ?>
+      <?= htmlspecialchars($txt) ?>
     </div>
   <?php endif; ?>
 
@@ -76,12 +77,11 @@ $tipos = ['cabaña'=>'🏕️','glamping'=>'✨','suite'=>'👑','doble'=>'🛏�
         <div class="card-meta">
           <div class="card-price">$<?= number_format($h['precio_noche'],0) ?> <small>/ noche</small></div>
           <div class="card-info">
-            <span class="tag">👥 <?= $h['capacidad'] ?> personas</span>
+            <span class="tag"> <?= $h['capacidad'] ?> personas</span>
           </div>
         </div>
         <button class="btn btn-primary"
-          onclick="abrirModal('habitacion',<?= $h['id'] ?>,'<?= addslashes($h['nombre']) ?>',<?= $h['precio_noche'] ?>,'noche')">
-          📅 Reservar ahora
+          onclick="abrirModal('habitacion',<?= $h['id'] ?>,'<?= addslashes($h['nombre']) ?>',<?= $h['precio_noche'] ?>,'noche')">Reservar ahora
         </button>
       </div>
     </div>
@@ -97,7 +97,7 @@ $tipos = ['cabaña'=>'🏕️','glamping'=>'✨','suite'=>'👑','doble'=>'🛏�
         <h3 id="modalTitulo">Reservar</h3>
         <p id="modalSubtitulo">Selecciona tus fechas</p>
       </div>
-      <button class="modal-close" onclick="cerrarModal()">✕</button>
+      <button class="modal-close" onclick="cerrarModal()"></button>
     </div>
     <div class="modal-body">
       <form method="POST" action="habitaciones.php" onsubmit="return validarFechas()">
@@ -107,19 +107,19 @@ $tipos = ['cabaña'=>'🏕️','glamping'=>'✨','suite'=>'👑','doble'=>'🛏�
 
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">📅 Fecha llegada</label>
+            <label class="form-label">Fecha llegada</label>
             <input type="date" name="fecha_inicio" id="fechaInicio" class="form-control"
                    min="<?= date('Y-m-d') ?>" required onchange="calcularTotal()">
           </div>
           <div class="form-group">
-            <label class="form-label">📅 Fecha salida</label>
+            <label class="form-label">Fecha salida</label>
             <input type="date" name="fecha_fin" id="fechaFin" class="form-control"
                    min="<?= date('Y-m-d', strtotime('+1 day')) ?>" required onchange="calcularTotal()">
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">📝 Notas especiales (opcional)</label>
+          <label class="form-label">Notas especiales (opcional)</label>
           <textarea name="notas" class="form-control" rows="2"
                     placeholder="Alergias, celebraciones, preferencias..."></textarea>
         </div>
@@ -129,8 +129,7 @@ $tipos = ['cabaña'=>'🏕️','glamping'=>'✨','suite'=>'👑','doble'=>'🛏�
           <div class="total-value" id="resumenTotal">$0.00</div>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;margin-top:8px;">
-          ✅ Confirmar Reserva
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;margin-top:8px;">Confirmar Reserva
         </button>
       </form>
     </div>
