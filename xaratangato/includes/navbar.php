@@ -35,3 +35,4 @@ $current = basename($_SERVER['PHP_SELF']);
     <?php endif; ?>
   </ul>
 </nav>
+<?php include __DIR__ . '/bottom-nav.php'; ?>
